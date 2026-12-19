@@ -1,68 +1,23 @@
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
-window.addEventListener('DOMContentLoaded', event => {
+const menuButton = document.querySelector('.nav-toggle, .navbar-toggler');
+const navLinks = document.querySelector('.nav-links, #navbarResponsive');
 
-    const sideNav = document.body.querySelector('#sideNav');
-    if (sideNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#sideNav',
-            offset: 74,
-        });
-    };
+if (menuButton && navLinks) {
+  menuButton.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+    navLinks.classList.toggle('is-open', !isOpen);
+    navLinks.classList.toggle('show', !isOpen);
+  });
 
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
-        });
-    });
-
-});
-
-
-document.getElementById("boton-jugar").onclick =  function (){
-    location.href = "https://willrath47.itch.io/parabola-game";
+  navLinks.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Abrir menú');
+      navLinks.classList.remove('is-open', 'show');
+    }
+  });
 }
-document.getElementById("imagen-man").onclick =  function (){
-    location.href = "https://willrath47.itch.io/parabola-game";
-    
-}
-
-document.getElementById("boton-lista").onclick =  function (){
-    location.href = "https://willrath47.github.io/todo/";
-}
-
-document.getElementById("imagen-lista").onclick =  function (){
-    location.href = "https://willrath47.github.io/todo/";
-    
-}
-
-
-document.getElementById("boton-restaurante").onclick =  function (){
-    location.href = "https://willrath47.github.io/pagina-restaurante/";
-}
-
-document.getElementById("imagen-restaurante").onclick =  function (){
-    location.href = "https://willrath47.github.io/pagina-restaurante/";
-    
-}
-
-document.getElementById("imagen-React").onclick =  function (){
-    location.href = "https://willrath47.github.io/react-counter/";
-    
-}
-
-document.getElementById("boton-React").onclick =  function (){
-    location.href = "https://willrath47.github.io/react-counter/";
-    
-}
-
-
-
-
-
-
